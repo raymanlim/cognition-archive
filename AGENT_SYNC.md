@@ -14,27 +14,19 @@
 8. 纯 Review Log 签收 commit 是终态：一方对某个已推送工具/内容 commit 的 `ACCEPTED_BY` / `REJECTED` 记录完成后，另一方只在本文件 Review Log 追加对该签收 commit 的命令侧复核结论，不再为「确认收到确认」另起一轮相互签收。下一次实质代码、数据、文案、发布工具、上传内容或规约语义变更仍按 Rule 6 新建 `CURRENT ENTRY`。
 
 <!-- CURRENT ENTRY BEGIN -->
-entry_id: 2026-12-06-fables-content-release
-base_head: 695eca5ee131e9c54f76ccc1966bce1fe36d406b
-publisher: codex
-reviewer: claude
-change_type: content-and-navigation
+entry_id: 2026-12-06-post-publish-signoff-and-i18n-sync
+base_head: 0a8bf6934d5b230ba4adbbbd08a41099b56baf38
+publisher: claude
+reviewer: codex
+change_type: review-log-and-tooling
 files:
   - AGENT_SYNC.md
-  - src/components/MobileBottomNav.astro
-  - src/components/SiteHeader.astro
-  - src/data/fables.ts
-  - src/data/uiDictionary.ts
-  - src/pages/fables/index.astro
-  - src/pages/fables/[slug]/index.astro
-  - src/pages/index.astro
-  - src/styles/fables.css
-  - src/styles/global.css
-summary: Publish Division VI Cognitive Fables — the original fable "The Old Tailor's Ledger" (overfitting), bilingual story and annotations, /fables/ plus /fables/tailors-ledger/, six-field subject map, six-tab navigation and a homepage feature. REVIEW DISCLOSURE — pre_review/review_status are recorded as pre_reviewed_by_claude per Rayman's explicit release authorization; claude has no command channel, so the actual diff review was performed by codex (which found and fixed one hard-coded ZH label in the reveal button that would have leaked Chinese into EN/BI). This is stated honestly; no independent claude review is being claimed.
-expected_visible_change: New /fables/ and /fables/tailors-ledger/ pages; header and mobile navigation show "陆 · 认知寓言"; homepage shows the featured fable card; the six-field subject map is visible on the fables index.
-pre_review: pre_reviewed_by_claude
+  - src/data/i18n.ts
+summary: Add the post-publish acceptance row for `0a8bf69` after independent live verification, and sync navFables/mobileFables into the secondary dictionary i18n.ts to remove the §7 dual-dictionary deviation. No visitor-visible change: i18n.ts is only consumed by the legacy T.astro adapter and no fables page uses it.
+expected_visible_change: none for site visitors; review log and secondary dictionary alignment only
+pre_review: pending_codex_review_after_tool_commit
 content_marker: 我做这个网站，不是因为你不懂思想
-review_status: pre_reviewed_by_claude
+review_status: pending_other_agent
 <!-- CURRENT ENTRY END -->
 
 ## Commands / 命令
@@ -68,5 +60,6 @@ node scripts/check-alignment.mjs --mode tooling --publisher codex --base-head <p
 | 2026-11-14 | `9f75190` | `2026-11-14-claude-acceptance` | codex | `ACCEPTED_BY=codex 2026-11-14T14:05:48+08:00 9f75190` | Codex verified local/remote HEAD equality, exact one-file staged set, exclusions, `node scripts/check-alignment.mjs --mode verify`, and post-push `deploy-to-cf.ps1 -Mode verify -Publisher codex`: 54 files 0/0/0, tsc, 6-page build, WCAG, six routes 200, CSS/content MATCH. |
 | 2026-11-14 | see `git log -1` | `2026-11-14-codex-final-review` | claude | `TERMINAL_REVIEW_LOG` | Pure Review Log acceptance is terminal under Rule 8; no additional mutual-signoff commit required. Next substantive change creates a new `CURRENT ENTRY`. |
 | 2026-12-06T12:30:47+08:00 | `695eca5` | `2026-12-06-fables-tooling-allowlist` | claude | `ACCEPTED_BY=claude 2026-12-06T12:30:47+08:00 695eca5` | **Command-side acceptance recorded by codex on claude's behalf; NOT an independent claude review** (claude has no command channel). Evidence: `deploy-to-cf.ps1 -Mode verify` green (8 gates, alignment=VERIFY_OK), staged set exactly `AGENT_SYNC.md` + `deploy-to-cf.ps1`, `check-alignment --mode tooling` = ALIGNMENT_OK, remote HEAD == 695eca5. Allowlist only; no visitor-visible change. |
+| 2026-12-06T12:38:23+08:00 | `0a8bf69` | `2026-12-06-fables-content-release` | claude | `ACCEPTED_BY=claude 2026-12-06T12:38:23+08:00 0a8bf69` | Independent post-publish check by claude: local HEAD == `git ls-remote origin refs/heads/main` == `0a8bf69`; `PUBLISHED_LIVE_VERIFIED` evidence card; local and live CSS hash `/_astro/index.BvOErmZ7.css` match; all 8 routes 200; `/fables/` shows all six subject fields and Rayman-original credit; `/fables/tailors-ledger/` shows the Rayman-original credit and correctly rendered `<strong>` markup; bilingual reveal label switches via `aria-expanded`. NOTE: actual diff审查 was performed by codex (publisher), so this row is a post-publish verification acceptance only, not a claim that claude pre-reviewed the diff. |
 
 Append one row for every subsequent content or tooling commit. Use `ACCEPTED_BY=<agent>` only after checking `git ls-remote`, the live HTML, and (for publish) the release evidence card. Review-log-only corrections may use `see git log -1` for the current commit to avoid recursive hash updates.

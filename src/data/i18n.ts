@@ -9,12 +9,14 @@ export const ui = {
   navReality: { zh: '叁 · 现实透镜', en: 'III · Reality Lens' },
   navAtlas: { zh: '肆 · 交叉图谱', en: 'IV · Cross Atlas' },
   navReflections: { zh: '伍 · 省思录', en: 'V · AI-Age Reflections' },
+  navFables: { zh: '陆 · 认知寓言', en: 'VI · Cognitive Fables' },
   navHome: { zh: '总览', en: 'Overview' },
   mobilePhilosophy: { zh: '壹·哲学', en: 'I · Phil.' },
   mobileCognition: { zh: '贰·认知', en: 'II · Cog.' },
   mobileReality: { zh: '叁·透镜', en: 'III · Lens' },
   mobileAtlas: { zh: '肆·图谱', en: 'IV · Atlas' },
   mobileReflections: { zh: '伍·省思', en: 'V · Refl.' },
+  mobileFables: { zh: '陆·寓言', en: 'VI · Fable' },
 
   langLabel: { zh: '语言', en: 'Language' },
   /** Division II「知识卡片」TAB 的深读筛选（扁平项；嵌套组见 uiDictionary.cogFilterGroup）。 */
