@@ -1,0 +1,131 @@
+/* =========================================================================
+   DIVISION VI — 认知寓言 / Cognitive Fables
+   Paper-grain storytelling inside the Archive chrome. Uses only shared CSS
+   variables so Paper / Dark / Crisp all work without per-theme overrides.
+   ========================================================================= */
+
+.fables-page { position: relative; isolation: isolate; }
+
+.fables-vertical {
+  position: fixed;
+  right: max(18px, calc((100vw - 1040px) / 2));
+  top: 38%;
+  writing-mode: vertical-rl;
+  letter-spacing: .36em;
+  font-size: .8rem;
+  color: var(--ink-faint);
+  pointer-events: none;
+  z-index: 1;
+}
+@media (max-width: 1100px) { .fables-vertical { display: none; } }
+
+.fables-progress {
+  position: fixed;
+  top: 4.25rem;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--pine), var(--cinnabar));
+  z-index: 40;
+  transition: width .1s linear;
+}
+
+.fables-seal {
+  width: 3.5rem;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--cinnabar);
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--cinnabar);
+  color: var(--cinnabar);
+  font-size: 1.8rem;
+  line-height: 1;
+  transform: rotate(-7deg);
+  margin: 1.5rem auto 0;
+}
+
+.fables-story p {
+  font-size: 1.06rem;
+  line-height: 2.25;
+  text-indent: 2em;
+  margin: 0 0 1.5em;
+  color: var(--ink);
+}
+.fables-story .fables-epiphany {
+  text-indent: 0;
+  text-align: center;
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  line-height: 1.8;
+  letter-spacing: .08em;
+  color: var(--cinnabar);
+  margin: 3.5rem 0 1rem;
+  padding: 1.6rem 1rem;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.fables-reveal-btn {
+  background: transparent;
+  border: 1px solid var(--cinnabar);
+  color: var(--cinnabar);
+  padding: .65rem 1.5rem;
+  font-size: .95rem;
+  letter-spacing: .2em;
+  border-radius: 2px;
+  transition: background .35s, color .35s, transform .35s;
+}
+.fables-reveal-btn:hover {
+  background: var(--cinnabar);
+  color: var(--leaf);
+  transform: translateY(-2px);
+}
+/* Label switches on aria-expanded so ZH/EN/BI never show the wrong language. */
+.fables-reveal-btn .reveal-label-close { display: none; }
+.fables-reveal-btn[aria-expanded='true'] .reveal-label-open { display: none; }
+.fables-reveal-btn[aria-expanded='true'] .reveal-label-close { display: inline; }
+
+.fables-notes {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 1.4s cubic-bezier(.25,.8,.25,1), opacity .9s ease;
+}
+.fables-notes.open { max-height: 6000px; opacity: 1; }
+
+.fables-note-block {
+  margin-top: 2.5rem;
+  padding-left: 1.3rem;
+  border-left: 2px solid var(--cinnabar);
+  position: relative;
+}
+.fables-note-block::before {
+  content: '批';
+  position: absolute;
+  left: -.9rem;
+  top: -.6rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: var(--stamp-bg);
+  color: var(--leaf);
+  font-size: .78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+.fables-note-block p { font-size: .92rem; line-height: 2; color: var(--ink-soft); margin: 0 0 .8rem; }
+.fables-note-block strong { color: var(--ink); }
+
+.fable-fade {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.fable-fade.seen { opacity: 1; transform: none; }
+
+@media print {
+  .fables-progress, .fables-reveal-btn { display: none !important; }
+  .fables-notes { max-height: none !important; opacity: 1 !important; }
+  .fable-fade { opacity: 1 !important; transform: none !important; }
+}

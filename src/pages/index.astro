@@ -8,6 +8,7 @@ import SourceText from '../components/SourceText.astro';
 import { mungerAxiom } from '../data/munger';
 import { axioms, crossStats } from '../utils/cognitiveEngine';
 import { cpvChain } from '../data/cpv';
+import { fables } from '../data/fables';
 
 const stats = [
   { n: crossStats.philosophers, k: 'statPhilosophers' as const },
@@ -17,6 +18,8 @@ const stats = [
   { n: cpvChain.length - 1, k: 'statChapters' as const },
   { n: crossStats.axioms, k: 'statAxioms' as const },
 ];
+
+const featuredFable = fables[0];
 
 const divisions = [
   {
@@ -110,6 +113,33 @@ const divisions = [
         </a>
       ))}
     </div>
+  </section>
+
+  <!-- Featured cognitive fable -->
+  <section class="archive-shell py-14 border-t" style="border-color:var(--rule)">
+    <div class="flex items-end justify-between gap-4 mb-6">
+      <div>
+        <div class="eyebrow mb-2"><I18nText k="fableFeatureLabel" /></div>
+        <I18nBlock as="div" class="section-title" zh="把概念放回故事里" en="Put the concept back into a story" />
+      </div>
+      <a href="/fables/" class="chip hidden sm:inline-flex"><I18nText k="navFables" /></a>
+    </div>
+    <a href={`/fables/${featuredFable.slug}/`} class="leaf-card p-6 sm:p-8 block hover:border-cinnabar transition-colors">
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <span class="badge badge-cinnabar"><I18nText k="fableOriginalBadge" /></span>
+        <span class="badge">{featuredFable.date}</span>
+        <span class="text-[.78rem]" style="color:var(--ink-faint)">NO. {String(featuredFable.num).padStart(2, '0')}</span>
+      </div>
+      <I18nBlock as="div" class="text-[1.7rem] font-bold" zh={featuredFable.title} en={featuredFable.titleEn} />
+      <I18nBlock class="mt-3 block text-[.92rem] body-text" zh={featuredFable.obiZh} en={featuredFable.obiEn} />
+      <I18nBlock class="mt-4 block text-[.82rem]" style="color:var(--ink-faint)"
+        zh={`关注领域：${featuredFable.field}`} en={`Field: ${featuredFable.fieldEn}`} />
+      <I18nBlock class="mt-1 block text-[.82rem]" style="color:var(--ink-faint)"
+        zh={`认知主线：${featuredFable.theme}`} en={`Thread: ${featuredFable.themeEn}`} />
+      <div class="mt-5 pt-3 border-t flex items-center justify-between text-[.82rem]" style="border-color:var(--rule);color:var(--cinnabar)">
+        <span><I18nText k="readMore" /></span><span aria-hidden="true">→</span>
+      </div>
+    </a>
   </section>
 
   <!-- Eight axioms preview -->

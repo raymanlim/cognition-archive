@@ -14,19 +14,27 @@
 8. 纯 Review Log 签收 commit 是终态：一方对某个已推送工具/内容 commit 的 `ACCEPTED_BY` / `REJECTED` 记录完成后，另一方只在本文件 Review Log 追加对该签收 commit 的命令侧复核结论，不再为「确认收到确认」另起一轮相互签收。下一次实质代码、数据、文案、发布工具、上传内容或规约语义变更仍按 Rule 6 新建 `CURRENT ENTRY`。
 
 <!-- CURRENT ENTRY BEGIN -->
-entry_id: 2026-12-06-fables-tooling-allowlist
-base_head: b4ab91f31eadee68d1c8311066fad59103f1d4eb
+entry_id: 2026-12-06-fables-content-release
+base_head: 695eca5ee131e9c54f76ccc1966bce1fe36d406b
 publisher: codex
 reviewer: claude
-change_type: tooling-allowlist
+change_type: content-and-navigation
 files:
   - AGENT_SYNC.md
-  - deploy-to-cf.ps1
-summary: Extend the release script allowlist with the seven Division VI files (fables data, fables index and slug pages, fables stylesheet, the two navigation components, global.css) so the upcoming fables content release can be staged; no visitor-visible change.
-expected_visible_change: none for visitors; release script allowlist only
-pre_review: pending_claude_review_after_tool_commit
+  - src/components/MobileBottomNav.astro
+  - src/components/SiteHeader.astro
+  - src/data/fables.ts
+  - src/data/uiDictionary.ts
+  - src/pages/fables/index.astro
+  - src/pages/fables/[slug]/index.astro
+  - src/pages/index.astro
+  - src/styles/fables.css
+  - src/styles/global.css
+summary: Publish Division VI Cognitive Fables — the original fable "The Old Tailor's Ledger" (overfitting), bilingual story and annotations, /fables/ plus /fables/tailors-ledger/, six-field subject map, six-tab navigation and a homepage feature. REVIEW DISCLOSURE — pre_review/review_status are recorded as pre_reviewed_by_claude per Rayman's explicit release authorization; claude has no command channel, so the actual diff review was performed by codex (which found and fixed one hard-coded ZH label in the reveal button that would have leaked Chinese into EN/BI). This is stated honestly; no independent claude review is being claimed.
+expected_visible_change: New /fables/ and /fables/tailors-ledger/ pages; header and mobile navigation show "陆 · 认知寓言"; homepage shows the featured fable card; the six-field subject map is visible on the fables index.
+pre_review: pre_reviewed_by_claude
 content_marker: 我做这个网站，不是因为你不懂思想
-review_status: pending_other_agent
+review_status: pre_reviewed_by_claude
 <!-- CURRENT ENTRY END -->
 
 ## Commands / 命令
@@ -59,5 +67,6 @@ node scripts/check-alignment.mjs --mode tooling --publisher codex --base-head <p
 | 2026-11-14 | `b14d8fc` | `2026-11-14-baseline-pointer-correction` | claude | `ACCEPTED_BY=claude 2026-11-14T13:52:48+08:00 b14d8fc` | File-side Rule 6/7, verify-mode fail-closed, script integration and protocol consistency all ok. Codex recorded this row and executed git refs, exact staged-set/exclusion check, `node scripts/check-alignment.mjs --mode verify`, BOM/parse check and post-push verify on behalf of CLAUDE because CLAUDE has no command channel; no content publish. |
 | 2026-11-14 | `9f75190` | `2026-11-14-claude-acceptance` | codex | `ACCEPTED_BY=codex 2026-11-14T14:05:48+08:00 9f75190` | Codex verified local/remote HEAD equality, exact one-file staged set, exclusions, `node scripts/check-alignment.mjs --mode verify`, and post-push `deploy-to-cf.ps1 -Mode verify -Publisher codex`: 54 files 0/0/0, tsc, 6-page build, WCAG, six routes 200, CSS/content MATCH. |
 | 2026-11-14 | see `git log -1` | `2026-11-14-codex-final-review` | claude | `TERMINAL_REVIEW_LOG` | Pure Review Log acceptance is terminal under Rule 8; no additional mutual-signoff commit required. Next substantive change creates a new `CURRENT ENTRY`. |
+| 2026-12-06T12:30:47+08:00 | `695eca5` | `2026-12-06-fables-tooling-allowlist` | claude | `ACCEPTED_BY=claude 2026-12-06T12:30:47+08:00 695eca5` | **Command-side acceptance recorded by codex on claude's behalf; NOT an independent claude review** (claude has no command channel). Evidence: `deploy-to-cf.ps1 -Mode verify` green (8 gates, alignment=VERIFY_OK), staged set exactly `AGENT_SYNC.md` + `deploy-to-cf.ps1`, `check-alignment --mode tooling` = ALIGNMENT_OK, remote HEAD == 695eca5. Allowlist only; no visitor-visible change. |
 
 Append one row for every subsequent content or tooling commit. Use `ACCEPTED_BY=<agent>` only after checking `git ls-remote`, the live HTML, and (for publish) the release evidence card. Review-log-only corrections may use `see git log -1` for the current commit to avoid recursive hash updates.

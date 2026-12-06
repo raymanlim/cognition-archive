@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import I18nText from '../../components/I18nText.astro';
+import I18nBlock from '../../components/I18nBlock.astro';
+import ObiStrip from '../../components/ObiStrip.astro';
+import { fables, fableFields } from '../../data/fables';
+import { dict } from '../../data/uiDictionary';
+---
+<BaseLayout title="陆 · 认知寓言 / VI · Cognitive Fables" active="fables"
+  description="Rayman 原创的认知寓言：以故事承载一个认知概念，每期附批注、意象对照与站内回链。">
+  <section class="archive-shell page-head">
+    <div class="eyebrow mb-3">DIVISION VI · RAYMAN ORIGINAL</div>
+    <I18nBlock as="div" class="display-title" zh="陆 · 认知寓言" en="VI · Cognitive Fables" />
+    <I18nBlock as="div" class="mt-4 body-text text-[.95rem] max-w-3xl"
+      zh={dict.fableLead.zh} en={dict.fableLead.en} />
+    <I18nBlock as="div" class="mt-5 text-[.85rem] leading-[1.9] max-w-3xl"
+      zh={dict.fableEditorialPolicy.zh} en={dict.fableEditorialPolicy.en} />
+  </section>
+
+  <section class="archive-shell py-10">
+    <div class="eyebrow mb-5"><I18nText k="fableFieldsLabel" /></div>
+    <div class="leaf-card p-5 sm:p-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {fableFields.map((field) => (
+          <div class="paper-card p-4">
+            <div class="text-[.92rem] font-bold"><I18nBlock zh={field.zh} en={field.en} /></div>
+            <div class="mt-1 text-[.75rem]" style="color:var(--ink-faint)">
+              <I18nText k="fableFieldHint" />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="mt-5 pt-4 border-t text-[.8rem] leading-[1.85]" style="border-color:var(--rule);color:var(--ink-soft)">
+        <I18nBlock zh={dict.fableFieldPolicy.zh} en={dict.fableFieldPolicy.en} />
+      </div>
+    </div>
+  </section>
+
+  <section class="archive-shell py-10 border-t" style="border-color:var(--rule)">
+    <div class="eyebrow mb-5"><I18nText k="fableQueueLabel" /></div>
+    <div class="grid gap-5">
+      {fables.map((f) => (
+        <a href={`/fables/${f.slug}/`} class="paper-card group p-5 sm:p-7 block hover:border-cinnabar transition-colors">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="badge badge-cinnabar"><I18nText k="fableOriginalBadge" /></span>
+            <span class="badge">{f.date}</span>
+            <span class="text-[.78rem]" style="color:var(--ink-faint)">NO. {String(f.num).padStart(2, '0')}</span>
+          </div>
+          <I18nBlock as="div" class="text-[1.45rem] font-bold" zh={f.title} en={f.titleEn} />
+          <div class="mt-3"><ObiStrip zh={f.obiZh} en={f.obiEn} /></div>
+          <div class="mt-4 text-[.85rem] leading-relaxed" style="color:var(--ink-soft)">
+            <I18nBlock zh={`关注领域：${f.field}`} en={`Field: ${f.fieldEn}`} />
+            <I18nBlock zh={`认知主线：${f.theme}`} en={`Thread: ${f.themeEn}`} />
+          </div>
+          <div class="mt-5 pt-3 border-t flex items-center justify-between text-[.8rem]" style="border-color:var(--rule);color:var(--cinnabar)">
+            <span><I18nText k="readMore" /></span><span aria-hidden="true">→</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="archive-shell pb-6">
+    <I18nBlock as="p" class="source-note text-[.78rem] leading-relaxed"
+      zh={dict.fableOriginalNote.zh} en={dict.fableOriginalNote.en} />
+  </section>
+</BaseLayout>

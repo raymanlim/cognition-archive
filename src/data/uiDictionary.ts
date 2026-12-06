@@ -14,11 +14,13 @@ export const dict = {
   navReality: { zh: '叁 · 现实透镜', en: 'III · Reality Lens' },
   navAtlas: { zh: '肆 · 交叉图谱', en: 'IV · Cross Atlas' },
   navReflections: { zh: '伍 · 省思录', en: 'V · AI-Age Reflections' },
+  navFables: { zh: '陆 · 认知寓言', en: 'VI · Cognitive Fables' },
   mobilePhilosophy: { zh: '壹·哲学', en: 'I · Phil.' },
   mobileCognition: { zh: '贰·认知', en: 'II · Cog.' },
   mobileReality: { zh: '叁·透镜', en: 'III · Lens' },
   mobileAtlas: { zh: '肆·图谱', en: 'IV · Atlas' },
   mobileReflections: { zh: '伍·省思', en: 'V · Refl.' },
+  mobileFables: { zh: '陆·寓言', en: 'VI · Fable' },
   langLabel: { zh: '语言', en: 'Language' },
   themeLabel: { zh: '外观', en: 'Appearance' },
   themePaper: { zh: '宣纸典藏', en: 'Paper' },
@@ -246,6 +248,39 @@ export const dict = {
     en: 'A curated reading: 10 in-depth cards (one full model card plus nine verbatim-source cards with editorial notes) and a complete 100-item index, all traced to the same source layer.',
   },
   refSourceItem: { zh: '源自原文第', en: 'Source item' },
+
+  /* ---- Division VI: Cognitive Fables (Rayman original) ---- */
+  fableOriginalBadge: { zh: 'Rayman 原创', en: 'Rayman original' },
+  fableLead: {
+    zh: '有些道理，写成定义就睡着了；放进故事里，才会重新醒来。这里是原创的认知寓言：一期一个故事，一期一个概念，批注与站内回链让故事不只是故事。',
+    en: 'Some ideas fall asleep as definitions and wake only inside a story. This is a shelf of original cognitive fables: one story, one concept, with annotations and links back into the archive.',
+  },
+  fableEditorialPolicy: {
+    zh: '选题以六个长期关注领域为地图：AI 部署、AI Agent、半导体材料创新应用、价值投资、哲学思考、世界历史；再落到本站反复出现的认知主线：结构与行为、清醒与自动化、学习与遗忘、现实反馈、模型自洽与有效。每期由 Rayman 原创，先求结构准确，再求故事耐读；宁可少一期，不放宽一道质量门槛。',
+    en: 'Six fields form the map: AI deployment, AI agents, semiconductor materials and applications, value investing, philosophical thinking, and world history. Each story then lands on a thread this archive keeps returning to: structure and behaviour, agency and automation, learning and forgetting, reality feedback, coherence and validity. Every piece is original to Rayman; structural accuracy comes before storytelling. Better to miss a day than lower the bar.',
+  },
+  fableOriginalNote: {
+    zh: '认知寓言为 Rayman 原创；概念批注为本站基于公开认知科学术语的整理，读者可沿回链进入对应版块复核来源。',
+    en: 'Cognitive fables are original to Rayman. Concept notes are site-side explanations of public cognitive-science terms; the reading links let readers verify them in the relevant divisions.',
+  },
+  fableQueueLabel: { zh: '已入藏 · 按期次', en: 'IN THE ARCHIVE · BY ISSUE' },
+  fableFeatureLabel: { zh: '本期寓言', en: 'FEATURED FABLE' },
+  fableFieldsLabel: { zh: '六大关注领域 · 选题地图', en: 'SIX FIELDS · THE SUBJECT MAP' },
+  fableFieldHint: { zh: '每期至少落于一域', en: 'Every fable belongs to at least one field' },
+  fableFieldPolicy: {
+    zh: '选题流程：领域 → 具体张力 → 认知概念 → 原创寓言 → 批注与站内回链。宁可七日一精，不要七日七浅。',
+    en: 'Selection path: field → concrete tension → cognitive concept → original fable → annotations and archive links. Seven days for one good piece beats seven shallow pieces in seven days.',
+  },
+  fableReveal: { zh: '启封 · 看批注', en: 'Open the annotations' },
+  fableCollapse: { zh: '收起 · 批注', en: 'Close the annotations' },
+  fableNoteOne: { zh: '批注一 · 这个故事在说什么', en: 'NOTE I · WHAT THE STORY IS ABOUT' },
+  fableMappingLabel: { zh: '批注二 · 意象对照', en: 'NOTE II · IMAGE TO CONCEPT' },
+  fableImageCol: { zh: '故事里的意象', en: 'Image in the story' },
+  fableConceptCol: { zh: '对应的概念', en: 'Concept it carries' },
+  fableDeepLabel: { zh: '批注三 · 再说深一层', en: 'NOTE III · ONE LAYER DEEPER' },
+  fableReadMore: { zh: '回读站内线索', en: 'READ BACK INTO THE ARCHIVE' },
+  fableAll: { zh: '全部寓言', en: 'All fables' },
+  fableNext: { zh: '下一期', en: 'Next' },
 } satisfies Record<string, LocalizedText | Record<string, LocalizedText>>;
 
 export type DictKey = keyof typeof dict;
