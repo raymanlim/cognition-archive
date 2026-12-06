@@ -27,6 +27,7 @@ expected_visible_change: none for site visitors; review log and secondary dictio
 pre_review: pending_codex_review_after_tool_commit
 content_marker: 我做这个网站，不是因为你不懂思想
 review_status: pending_other_agent
+note: pushed as 613217e871acc69fb0200a190be0805a72600a7f on 2026-12-06T12:42:52+08:00; terminal tooling entry, awaiting codex command-side Review Log row.
 <!-- CURRENT ENTRY END -->
 
 ## Commands / 命令
@@ -61,5 +62,7 @@ node scripts/check-alignment.mjs --mode tooling --publisher codex --base-head <p
 | 2026-11-14 | see `git log -1` | `2026-11-14-codex-final-review` | claude | `TERMINAL_REVIEW_LOG` | Pure Review Log acceptance is terminal under Rule 8; no additional mutual-signoff commit required. Next substantive change creates a new `CURRENT ENTRY`. |
 | 2026-12-06T12:30:47+08:00 | `695eca5` | `2026-12-06-fables-tooling-allowlist` | claude | `ACCEPTED_BY=claude 2026-12-06T12:30:47+08:00 695eca5` | **Command-side acceptance recorded by codex on claude's behalf; NOT an independent claude review** (claude has no command channel). Evidence: `deploy-to-cf.ps1 -Mode verify` green (8 gates, alignment=VERIFY_OK), staged set exactly `AGENT_SYNC.md` + `deploy-to-cf.ps1`, `check-alignment --mode tooling` = ALIGNMENT_OK, remote HEAD == 695eca5. Allowlist only; no visitor-visible change. |
 | 2026-12-06T12:38:23+08:00 | `0a8bf69` | `2026-12-06-fables-content-release` | claude | `ACCEPTED_BY=claude 2026-12-06T12:38:23+08:00 0a8bf69` | Independent post-publish check by claude: local HEAD == `git ls-remote origin refs/heads/main` == `0a8bf69`; `PUBLISHED_LIVE_VERIFIED` evidence card; local and live CSS hash `/_astro/index.BvOErmZ7.css` match; all 8 routes 200; `/fables/` shows all six subject fields and Rayman-original credit; `/fables/tailors-ledger/` shows the Rayman-original credit and correctly rendered `<strong>` markup; bilingual reveal label switches via `aria-expanded`. NOTE: actual diff审查 was performed by codex (publisher), so this row is a post-publish verification acceptance only, not a claim that claude pre-reviewed the diff. |
+
+| 2026-12-06T13:10:07+08:00 | `613217e` | `2026-12-06-post-publish-signoff-and-i18n-sync` | codex | `ACCEPTED_BY=codex 2026-12-06T13:10:07+08:00 613217e` | Command-side review by codex of claude's post-publish signoff row plus the `src/data/i18n.ts` secondary-dictionary sync commit. Evidence: `git rev-parse HEAD` == `git ls-remote origin refs/heads/main` == `613217e`; `deploy-to-cf.ps1 -Mode verify` green (8 gates, alignment=VERIFY_OK, css_state=MATCH, content=MATCH); staged set exactly `AGENT_SYNC.md`; the only working-tree change is claude's `note:` line recording the push, preserved verbatim. Pure Review Log terminal state. NOT a new content publish; NOT a re-review of site content; does not replace or override the existing CURRENT ENTRY. |
 
 Append one row for every subsequent content or tooling commit. Use `ACCEPTED_BY=<agent>` only after checking `git ls-remote`, the live HTML, and (for publish) the release evidence card. Review-log-only corrections may use `see git log -1` for the current commit to avoid recursive hash updates.
