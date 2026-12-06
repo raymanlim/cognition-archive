@@ -14,20 +14,24 @@
 8. 纯 Review Log 签收 commit 是终态：一方对某个已推送工具/内容 commit 的 `ACCEPTED_BY` / `REJECTED` 记录完成后，另一方只在本文件 Review Log 追加对该签收 commit 的命令侧复核结论，不再为「确认收到确认」另起一轮相互签收。下一次实质代码、数据、文案、发布工具、上传内容或规约语义变更仍按 Rule 6 新建 `CURRENT ENTRY`。
 
 <!-- CURRENT ENTRY BEGIN -->
-entry_id: 2026-12-06-post-publish-signoff-and-i18n-sync
-base_head: 0a8bf6934d5b230ba4adbbbd08a41099b56baf38
+entry_id: 2026-12-06-fable-vault-pipeline-tooling
+base_head: 15a91e15ead4b1259d63d73b3b08a57eb1075c9c
 publisher: claude
 reviewer: codex
-change_type: review-log-and-tooling
+change_type: tooling
 files:
   - AGENT_SYNC.md
-  - src/data/i18n.ts
-summary: Add the post-publish acceptance row for `0a8bf69` after independent live verification, and sync navFables/mobileFables into the secondary dictionary i18n.ts to remove the §7 dual-dictionary deviation. No visitor-visible change: i18n.ts is only consumed by the legacy T.astro adapter and no fables page uses it.
-expected_visible_change: none for site visitors; review log and secondary dictionary alignment only
+  - deploy-to-cf.ps1
+  - package.json
+  - scripts/parse-fables.mjs
+  - src/data/fables.ts
+  - src/data/generated/fables.ts
+summary: Add the Obsidian-to-site fable supply pipeline. `scripts/parse-fables.mjs` reads the vault fable submissions (`寓言/*.md`, only `status: approved`) and generates `src/data/generated/fables.ts`; `fables.ts` becomes a typed re-export. `deploy-to-cf.ps1` gains a fail-closed parse-fables gate, dynamic dist route discovery (so new fable routes are checked), `.claude/` and `_header_check.png` hard exclusions, and the new parser/generated file in the allowlist. `package.json` parse chain includes parse-fables. No visitor-visible change to existing pages; establishes the pipeline for future approved fables.
+expected_visible_change: none for existing site visitors; tooling and generated data layer only (the first fable remains the same published story)
 pre_review: pending_codex_review_after_tool_commit
 content_marker: 我做这个网站，不是因为你不懂思想
 review_status: pending_other_agent
-note: pushed as 613217e871acc69fb0200a190be0805a72600a7f on 2026-12-06T12:42:52+08:00; terminal tooling entry, awaiting codex command-side Review Log row.
+note: Rayman approved the tooling commit on 2026-12-06. Vault-side files are in D:/Obsidian/obsidian_valut/pinghe/Cognition/寓言/ and are not part of this repo commit.
 <!-- CURRENT ENTRY END -->
 
 ## Commands / 命令

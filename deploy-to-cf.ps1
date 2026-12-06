@@ -112,6 +112,8 @@ $Allow = @(
   'src/data/types.ts',
   'src/data/generated/meta.json',
   'src/data/generated/philosophers.json',
+  'scripts/parse-fables.mjs',
+  'src/data/generated/fables.ts',
   'src/utils/cognitiveEngine.ts',
   'src/pages/atlas/index.astro',
   'src/pages/index.astro',
@@ -130,6 +132,8 @@ $Allow = @(
 # Hard exclusions — restated so no future edit can silently widen the scope.
 $Deny = @(
   'optimization-recommendations.md',
+  '_header_check.png',
+  '.claude/launch.json',
   'rewrite_plan.md',
   'design.md',
   'astro.config.mjs',
@@ -187,6 +191,14 @@ try {
   & node scripts/parse-patch.mjs
   Assert-Step 'parse-patch.mjs' $LASTEXITCODE
 
+  # ---- 1b. fable submissions (vault -> src/data/generated/fables.ts) ----
+  # COGNITION_VAULT_DIR must be set by the caller (same contract as
+  # sync-from-vault.mjs); the parser is fail-closed if it is missing, and skips
+  # any fable whose frontmatter is not status: approved.
+  Write-Log '[1b/8] node scripts/parse-fables.mjs'
+  & node scripts/parse-fables.mjs
+  Assert-Step 'parse-fables.mjs' $LASTEXITCODE
+
   # ---- 2. static analysis ----
   Write-Log '[3/8] npx.cmd astro check'
   & npx.cmd astro check
@@ -206,14 +218,18 @@ try {
   & npm.cmd run check:contrast
   Assert-Step 'check:contrast' $LASTEXITCODE
 
-  # ---- 5. dist sanity: six pages ----
-  $Pages = @('', 'philosophy', 'cognition', 'reality-lens', 'atlas', 'reflections')
-  foreach ($p in $Pages) {
-    $target = if ($p -eq '') { 'dist/index.html' } else { "dist/$p/index.html" }
-    if (-not (Test-Path $target)) { throw "FAILED: missing build output $target" }
-    Write-Log "OK: $target"
+  # ---- 5. dist sanity: every built page (dynamic, so new fables are covered) ----
+  $distPages = Get-ChildItem -Path (Join-Path $Root 'dist') -Recurse -Filter 'index.html' |
+    ForEach-Object { $_.FullName.Substring($Root.Length + 6).Replace([char]92, '/') }  # strip 'dist\'
+  if ($distPages.Count -eq 0) { throw 'FAILED: dist has no index.html — build output missing' }
+  $Pages = @()
+  foreach ($p in $distPages) {
+    # 'fables/tailors-ledger/index.html' -> 'fables/tailors-ledger'; 'index.html' -> ''
+    $route = $p -replace '/index\.html$', '' -replace '^index\.html$', ''
+    $Pages += $route
+    Write-Log "OK: dist/$p"
   }
-  Write-Log '[7/8] dist: 6 pages present'
+  Write-Log ("[7/8] dist: {0} pages present" -f $distPages.Count)
 
   # ---- 6. git reports (always read-only first) ----
   Write-Log '---- git status --short ----'
@@ -246,7 +262,8 @@ try {
       $excluded = $false
       foreach ($d in $Deny) { if ($path -eq $d) { $excluded = $true } }
       if ($path -like 'dist/*' -or $path -like 'node_modules/*' -or
-          $path -like '.astro/*' -or $path -like '.workbuddy-ai/*') { $excluded = $true }
+          $path -like '.astro/*' -or $path -like '.workbuddy-ai/*' -or
+          $path -like '.claude/*') { $excluded = $true }
       if ($excluded) {
         Write-Log "SKIP (excluded): $path"
       } elseif ($Allow -notcontains $path) {

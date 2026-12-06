@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Rayman's Mind & Philosophy — 世纪文库·极简典藏风 (The Editorial Archive)",
   "scripts": {
-    "parse": "node scripts/parse-sources.mjs && node scripts/parse-patch.mjs",
+    "parse": "node scripts/parse-sources.mjs && node scripts/parse-patch.mjs && node scripts/parse-fables.mjs",
     "predev": "npm run parse",
     "dev": "astro dev",
     "prebuild": "npm run parse",
