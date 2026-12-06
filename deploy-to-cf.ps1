@@ -117,7 +117,14 @@ $Allow = @(
   'src/pages/index.astro',
   'src/pages/reflections/index.astro',
   'src/pages/reality-lens/index.astro',
-  'src/layouts/BaseLayout.astro'
+  'src/layouts/BaseLayout.astro',
+  'src/components/MobileBottomNav.astro',
+  'src/components/SiteHeader.astro',
+  'src/data/fables.ts',
+  'src/pages/fables/index.astro',
+  'src/pages/fables/[slug]/index.astro',
+  'src/styles/fables.css',
+  'src/styles/global.css'
 )
 
 # Hard exclusions — restated so no future edit can silently widen the scope.

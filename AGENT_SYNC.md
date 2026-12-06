@@ -14,15 +14,16 @@
 8. 纯 Review Log 签收 commit 是终态：一方对某个已推送工具/内容 commit 的 `ACCEPTED_BY` / `REJECTED` 记录完成后，另一方只在本文件 Review Log 追加对该签收 commit 的命令侧复核结论，不再为「确认收到确认」另起一轮相互签收。下一次实质代码、数据、文案、发布工具、上传内容或规约语义变更仍按 Rule 6 新建 `CURRENT ENTRY`。
 
 <!-- CURRENT ENTRY BEGIN -->
-entry_id: 2026-11-14-codex-final-review
-base_head: 9f751902519eca67fcfc1dc5cfccf0225980b364
+entry_id: 2026-12-06-fables-tooling-allowlist
+base_head: b4ab91f31eadee68d1c8311066fad59103f1d4eb
 publisher: codex
 reviewer: claude
-change_type: protocol-review-termination
+change_type: tooling-allowlist
 files:
   - AGENT_SYNC.md
-summary: Record Codex command-side acceptance of 9f75190, define pure Review Log acceptance as terminal, and stop the mutual-signoff loop.
-expected_visible_change: none for site visitors; alignment protocol and review log only.
+  - deploy-to-cf.ps1
+summary: Extend the release script allowlist with the seven Division VI files (fables data, fables index and slug pages, fables stylesheet, the two navigation components, global.css) so the upcoming fables content release can be staged; no visitor-visible change.
+expected_visible_change: none for visitors; release script allowlist only
 pre_review: pending_claude_review_after_tool_commit
 content_marker: 我做这个网站，不是因为你不懂思想
 review_status: pending_other_agent
