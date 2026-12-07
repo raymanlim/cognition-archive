@@ -1,8 +1,8 @@
 /**
  * GENERATED FILE — do not edit by hand.
  * Source: ${COGNITION_VAULT_DIR}/寓言/*.md (status: approved only).
- * Rebuild: npm run parse (or deploy-to-cf.ps1 gate [1b/8]).
- * Generated: 2026-12-06T23:31:57.616Z
+ * Rebuild: npm run parse:fables (or deploy-to-cf.ps1 gate [1b/8]).
+ * Generated: 2026-12-07T13:39:55.301Z
  */
 
 import type { Fable } from '../fables';
@@ -311,6 +311,168 @@ export const fables: Fable[] = [
         "href": "/atlas/",
         "zh": "回到肆 · 交叉图谱：模型自洽 vs 现实有效",
         "en": "Return to IV · Cross Atlas: coherence vs validity"
+      },
+      {
+        "href": "/reflections/",
+        "zh": "对照伍 · 省思录：理解即压缩，学习即遗忘",
+        "en": "Compare V · Reflections: understanding is compression, learning is forgetting"
+      }
+    ]
+  },
+  {
+    "slug": "the-answer-machine",
+    "num": 3,
+    "date": "2026-12-07",
+    "title": "答案机器",
+    "titleEn": "The Answer Machine",
+    "kicker": "案头随笔 · 寓言一则",
+    "kickerEn": "DESK NOTES · A FABLE",
+    "subtitle": "—— 一则关于「标准答案与真问题」的故事",
+    "subtitleEn": "— A story about right answers and real questions",
+    "seal": "问",
+    "sealEn": "ASK",
+    "verticalTitle": "答案机器",
+    "verticalTitleEn": "THE ANSWER MACHINE",
+    "obiZh": "答案越便宜，问题越贵。",
+    "obiEn": "The cheaper the answer, the dearer the question.",
+    "theme": "标准答案 vs 真问题 · 记忆 vs 判断 · 教育中的路径依赖",
+    "themeEn": "Right answers vs real questions · Memory vs judgment · Path dependence in education",
+    "field": "AI 部署 · 哲学思考",
+    "fieldEn": "AI deployment · Philosophical thinking",
+    "questionZh": "孩子记住的，是一个答案，还是遇到没有答案的问题时，自己往下走的能力？",
+    "questionEn": "Does the child carry away an answer — or the ability to keep walking when no answer exists?",
+    "paragraphs": [
+      {
+        "zh": "学馆巷的尽头有一家铺子，没有招牌，门口挂一盏白灯笼。掌柜的是个瘦老头，姓孟，人称孟先生。铺子里只有一张长案，案上摆着一台木头机器，许多铜齿轮咬在一起，顶上开着一张投币口。",
+        "en": "At the end of Academy Lane stood a shop with no sign, only a white lantern by the door. The shopkeeper was a thin old man named Meng, called Mr. Meng by all. Inside there was nothing but a long table, and on the table a wooden machine — copper gears meshing together, with a slot for coins at the top."
+      },
+      {
+        "zh": "机器是孟先生祖上传下来的。投进一枚铜钱，摇三下把手，机器底下会吐出一张小纸条，纸上写着一个答案。答案从不许错：问「井里有多少水」，纸条上是一个数；问「邻家有几口人」，纸条上也是一个数。巷子里的人试过，答案和事实分毫不差。",
+        "en": "The machine had come down from Mr. Meng's ancestors. You dropped in a coin, turned the handle three times, and a slip of paper came out below with an answer written on it. The answers were never wrong: ask how much water was in the well, the slip gave a number; ask how many people lived next door, the slip gave a number. The lane tested it many times, and every answer matched the facts exactly."
+      },
+      {
+        "zh": "于是学馆巷的孩子都来这里。先生留了功课，孩子们不读书，先跑来投币。背不出的课文，投一个币；算不出的算术，投一个币；先生问「这篇文章好在哪里」，也投一个币。纸条攒了一沓，功课回回都是优。家长们说：这机器比先生有用。",
+        "en": "So the children of Academy Lane all came here. When homework was set, they did not open their books; they ran to drop a coin first. A text they could not recite — a coin. A sum they could not work — a coin. \"Wherein does this essay excel?\" — a coin. They saved up a stack of slips, and their homework was always excellent. The parents said: this machine is more useful than the schoolmaster."
+      },
+      {
+        "zh": "只有一个孩子叫小满，家里穷，投不起币。他每天蹲在铺子窗外看，看别人投币、摇把手、接纸条。他发现一件事：孩子们问的，都是先生书里有的问题。书里问什么，纸条就答什么。没有一个孩子问书里没有的东西。",
+        "en": "One child, Xiaoman, was too poor to pay. Every day he crouched outside the window and watched the others drop coins, turn the handle, take the slips. And he noticed something: every question the children asked was already in the schoolmaster's book. Whatever the book asked, the slip answered. Not one child asked about anything the book did not contain."
+      },
+      {
+        "zh": "小满攒了半年的碎钱，终于投进一枚。他不问课文，也不问算术。他问：「井里有多少水，什么时候会干？」机器摇了三下，吐出纸条，纸条上是空的。再投一枚，再摇三下，纸条还是空的。小满把空纸条带回家，第二天又来，问：「要是井干了，我们去哪里打水？」机器吐出的纸条，仍旧是空的。",
+        "en": "Xiaoman saved scraps of money for half a year and finally dropped in a coin. He did not ask about the text or the sums. He asked: \"How much water is in the well, and when will it run dry?\" Three turns of the handle; the slip came out blank. Another coin, three more turns — blank again. He took the empty slip home, came back the next day, and asked: \"If the well runs dry, where shall we draw water?\" The machine gave him another blank slip."
+      },
+      {
+        "zh": "孟先生一直坐在角落里。那天他叫住小满，说：这机器是我祖父造的，答案全在齿轮里。齿轮里有的，它都答得出；齿轮里没有的，它一个字也给不出。你问的两个问题，它答不出，不是它坏了，是它从来只装答案，不装问题。",
+        "en": "Mr. Meng had been sitting in the corner all along. That day he called Xiaoman over. \"My grandfather built this machine,\" he said. \"All the answers are in the gears. Whatever is in the gears, it can answer; whatever is not, it cannot give you a single word. It could not answer your two questions not because it is broken, but because it was built to hold answers, and no questions at all.\""
+      },
+      {
+        "zh": "小满问：那您会答吗？孟先生说：我不会。我也只知道齿轮里的东西。可是你会问，这就比机器多了一样东西。小满说：可我答不出。孟先生说：答不出，才要去找。答案在纸条上，找法在你身上。",
+        "en": "\"Then can you answer?\" asked Xiaoman. \"No,\" said Mr. Meng. \"I also know only what is in the gears. But you can ask — and that is one thing more than the machine has.\" \"But I cannot answer it,\" said Xiaoman. \"Then you will have to look for the answer,\" said Mr. Meng. \"The answer lives on the slip. The way of looking lives in you.\""
+      },
+      {
+        "zh": "许多年后，学馆巷拆了，机器不知去向。小满成了镇上的水利匠，修渠时先量雨量，再问老农，最后才画图。有人问他：你当年问机器的那两个问题，后来找到答案了吗？小满说：找到的不是答案，是一双眼睛。井后来真的干了。巷子里读过书的孩子，大多只知道井里有过水；只有小满知道，水是从哪座山上下来的。",
+        "en": "Many years later Academy Lane was torn down, and the machine vanished. Xiaoman became the town's water engineer: when he cut a channel he first measured the rain, then asked the old farmers, and only then drew his plans. Someone asked him: those two questions you asked the machine — did you ever find the answers? \"What I found was not an answer,\" said Xiaoman. \"It was a pair of eyes.\" The well did run dry, in the end. Most of the lane's schooled children knew only that there had once been water in it. Only Xiaoman knew which mountain it had come down from."
+      }
+    ],
+    "epiphany": {
+      "zh": "答案越便宜，问题越贵。机器能替你回答一切已有的问题，却不能替你问一个还没有的问题。",
+      "en": "The cheaper the answer, the dearer the question. A machine can answer every question that already exists; it cannot ask the one that does not."
+    },
+    "notes": [
+      {
+        "zh": "这则故事讲的是**标准答案与真问题的区别**。标准答案是封闭问题（closed question）的产物：题干里已经给定了条件，答案唯一，评判只看对错。真问题往往是开放问题（open question）：条件不全，答案未知，甚至不知道答案是否存在。机器能穷尽前者，对后者无能为力——不是能力不够，是**问题空间**里根本没有那个位置。",
+        "en": "The story is about the difference between a **right answer and a real question**. A right answer is the product of a closed question: the conditions are given in the prompt, the answer is unique, and judgment reduces to correct or incorrect. A real question is usually open: the conditions are incomplete, the answer unknown, and it may not exist at all. A machine can exhaust the first kind; against the second it is helpless — not for want of capacity, but because there is no place for it in the question's space."
+      },
+      {
+        "zh": "这也是**记忆与判断**的区别。记忆是提取已有的东西，判断是在没有现成答案时决定下一步怎么走。教育的传统强项是前者：背课文、记公式、按步骤解题。这些当然重要，但它们都是「齿轮里有的东西」。AI 时代真正的分水岭在后者：当答案的获取成本趋近于零，价值就从「知道答案」转移到「提出值得回答的问题，并判断哪个答案可信」。",
+        "en": "It is also the difference between **memory and judgment**. Memory retrieves what is already there; judgment decides how to move forward when no ready answer exists. Traditional education excels at the former: memorise the text, the formula, the steps. These matter, but they are all \"what is in the gears.\" The real dividing line in the AI era is the latter: as the cost of obtaining an answer approaches zero, value shifts from knowing the answer to asking a question worth answering — and judging which answers to trust."
+      },
+      {
+        "zh": "还有一个**路径依赖**的问题：巷子里的孩子不是不会思考，是发现投币比思考便宜，于是不再思考。习惯一旦养成，即使机器消失，他们也会去寻找下一台机器。教育里最深的认知错误不是「答错了」，而是把「答对」当成了学习的目的本身——答对是手段，理解才是目的；手段一旦被当成目的，机器就成了主人的替身。",
+        "en": "There is also **path dependence** here: the children of the lane were not unable to think; they found that a coin was cheaper than thinking, and so they stopped. Once the habit forms, they will look for the next machine even after this one is gone. The deepest cognitive error in education is not giving the wrong answer — it is treating being right as the very purpose of learning. Being right is the means; understanding is the end. When the means is mistaken for the end, the machine becomes a stand-in for the master."
+      }
+    ],
+    "mappings": [
+      {
+        "imageZh": "只装答案不装问题的铜齿轮机器",
+        "imageEn": "The gear machine that holds answers and no questions",
+        "conceptZh": "只输出已有结论的知识系统；题库、标准答案、封闭模型的知识边界",
+        "conceptEn": "A knowledge system that can only output existing conclusions: question banks, answer keys, the closed boundary of a model's knowledge"
+      },
+      {
+        "imageZh": "投一枚铜钱换一个答案",
+        "imageEn": "A coin for an answer",
+        "conceptZh": "把认知外包给现成答案的成本与诱惑",
+        "conceptEn": "The cost and temptation of outsourcing cognition to ready answers"
+      },
+      {
+        "imageZh": "书里问什么，纸条答什么",
+        "imageEn": "Whatever the book asks, the slip answers",
+        "conceptZh": "标准答案只覆盖封闭问题",
+        "conceptEn": "Right answers cover only closed questions"
+      },
+      {
+        "imageZh": "小满问「井什么时候干」",
+        "imageEn": "Xiaoman asking when the well will run dry",
+        "conceptZh": "开放问题：条件不全、无现成答案",
+        "conceptEn": "An open question: incomplete conditions, no ready answer"
+      },
+      {
+        "imageZh": "机器吐出的空纸条",
+        "imageEn": "The blank slip",
+        "conceptZh": "系统在问题空间之外无话可说",
+        "conceptEn": "A system has nothing to say outside its question space"
+      },
+      {
+        "imageZh": "孟先生说「它从来只装答案，不装问题」",
+        "imageEn": "\"It was built to hold answers, and no questions\"",
+        "conceptZh": "教育若只训练提取，不训练提问，就只是在造人形机器",
+        "conceptEn": "Education that trains retrieval but not questioning is building human-shaped machines"
+      },
+      {
+        "imageZh": "答不出才要去找；找法在你身上",
+        "imageEn": "You cannot answer it, so you must look; the way of looking lives in you",
+        "conceptZh": "判断力与探究能力，无法被外包",
+        "conceptEn": "Judgment and inquiry cannot be outsourced"
+      },
+      {
+        "imageZh": "井干了，只有小满知道水从哪座山上来",
+        "imageEn": "When the well ran dry, only Xiaoman knew which mountain the water came from",
+        "conceptZh": "真问题训练出的理解，在答案失效时仍然可用",
+        "conceptEn": "Understanding built on real questions still works when the answers fail"
+      }
+    ],
+    "deepDive": [
+      {
+        "zh": "**AI 时代的教育，最该教的是「提问」而不是「答题」。** 答题是消费已有的答案，提问是生产尚不存在的问题。前者机器越做越好，后者机器做不了——因为一个问题值不值得问，取决于提问者在乎什么、看见了什么、想往哪里走。这是人的事，不是计算的事。",
+        "en": "**The education that matters in the AI era teaches asking, not answering.** Answering consumes answers that already exist; asking produces a question that does not yet exist. The first machines do ever better; the second they cannot do at all — because whether a question is worth asking depends on what the asker cares about, what they have seen, and where they want to go. That is a human matter, not a computational one."
+      },
+      {
+        "zh": "**不是让孩子学得更快，是让他知道为什么要学。** 机器替孩子写作业，就像机器替裁缝记账：省下的力气，如果没有用来做更重要的事，就只是浪费得更高效。教育的目标不是培养一个更快的答题者，而是培养一个知道何时该停下机器、自己往下走的人。",
+        "en": "**Not learning faster — knowing why to learn.** A machine doing a child's homework is a machine keeping the tailor's ledger: the effort saved, if not spent on something more important, is only waste made more efficient. The aim of education is not a faster answerer but a person who knows when to stop the machine and walk on by themselves."
+      },
+      {
+        "zh": "**检验一个孩子有没有真正学会，不是看他答得对不对，而是看他能不能在没有答案的地方继续往前走。** 会答题的人，离开题库就停了；会提问的人，离开题库才刚开始。前者记住的是答案，后者带走的是找法。答案会过时，找法不会。",
+        "en": "**The test of whether a child has truly learned is not whether the answers are right, but whether they can keep walking where there are no answers.** The answerer stops when the question bank ends; the questioner is only beginning there. The first carries away an answer; the second carries away a way of looking. Answers go out of date. A way of looking does not."
+      }
+    ],
+    "axiomKeys": [],
+    "readingLinks": [
+      {
+        "href": "/philosophy/",
+        "zh": "回到壹 · 哲学源流：概念与实在",
+        "en": "Return to I · Philosophy: concept and reality"
+      },
+      {
+        "href": "/cognition/",
+        "zh": "回到贰 · 思想认知：结构与关系的尺度",
+        "en": "Return to II · Cognition: scale of structure and relation"
+      },
+      {
+        "href": "/value-investing/",
+        "zh": "回到叁 · 价值投资：能力圈与独立判断",
+        "en": "Return to III · Value investing: circle of competence and independent judgment"
       },
       {
         "href": "/reflections/",
