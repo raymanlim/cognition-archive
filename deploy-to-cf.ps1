@@ -83,7 +83,7 @@ function Write-ReleaseCard {
   Write-Log ("status     : $Status")
   Write-Log ("commit     : $Commit")
   Write-Log ("remote_head: $RemoteHead")
-  Write-Log ('gates      : alignment-ledger | parse-sources | parse-patch | astro check | tsc --noEmit | astro build | check:contrast | dist-6-pages')
+  Write-Log ('gates      : alignment-ledger | parse-sources | parse-patch | parse-fables | astro check | tsc --noEmit | astro build | check:contrast | dist-pages | live-route-content-check')
   Write-Log ("local_css  : $LocalCss")
   Write-Log ("live_css   : $LiveCss")
   Write-Log ("css_state  : $CssState")
@@ -195,6 +195,9 @@ try {
   # COGNITION_VAULT_DIR must be set by the caller (same contract as
   # sync-from-vault.mjs); the parser is fail-closed if it is missing, and skips
   # any fable whose frontmatter is not status: approved.
+  if (-not $env:COGNITION_VAULT_DIR) {
+    throw "FAILED: parse-fables.mjs requires COGNITION_VAULT_DIR (local publish is fail-closed; Cloudflare builds from the committed generated file instead)"
+  }
   Write-Log '[1b/8] node scripts/parse-fables.mjs'
   & node scripts/parse-fables.mjs
   Assert-Step 'parse-fables.mjs' $LASTEXITCODE
@@ -386,26 +389,69 @@ try {
       Write-Log 'CSS HASH PENDING — Cloudflare rebuild/cache not refreshed; NOT counted as online'
     }
     $routeResults = @()
+    $routeFailures = 0
+    # Cloudflare Pages serves a SPA fallback for unknown paths: a bare HTTP 200
+    # is NOT proof a route exists. Each route must match the dist page's own
+    # <title>, and two distinct routes must not return byte-identical fallback
+    # HTML (the fallback hash is recorded as a baseline from a nonexistent path).
+    $probeUrl = "$LiveBase/nonexistent-deploy-probe-$(Get-Date -Format 'yyyyMMddHHmmss')/"
+    $fallbackHash = ''
+    try {
+      $probeResp = Invoke-WebRequest -Uri $probeUrl -UseBasicParsing -TimeoutSec 25
+      $probeBuf = $probeResp.RawContentStream.ToArray()
+      $probeHtml = [System.Text.Encoding]::UTF8.GetString($probeBuf)
+      $sha = [System.Security.Cryptography.SHA256]::Create()
+      $fallbackHash = ([System.BitConverter]::ToString($sha.ComputeHash($probeBuf))).Replace('-', '').ToLowerInvariant()
+      Write-Log ("fallback probe {0} status={1} sha={2}" -f $probeUrl, [int]$probeResp.StatusCode, $fallbackHash.Substring(0, 16))
+    } catch {
+      Write-Log "fallback probe failed (non-fatal): $($_.Exception.Message)"
+    }
     foreach ($p in $Pages) {
       $url = if ($p -eq '') { "$LiveBase/" } else { "$LiveBase/$p/" }
       try {
         $r = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 25
         $status = [int]$r.StatusCode
-        $routeResults += "$url=$status"
-        Write-Log ("HTTP {0}  {1}" -f $status, $url)
-        if ($status -ne 200) { throw "route $url returned $status" }
+        $routeBuf = $r.RawContentStream.ToArray()
+        $routeHtml = [System.Text.Encoding]::UTF8.GetString($routeBuf)
+        $distPath = if ($p -eq '') { 'index.html' } else { "$p/index.html" }
+        $distHtml = [System.IO.File]::ReadAllText((Join-Path $Root "dist/$distPath"), [System.Text.Encoding]::UTF8)
+        $distTitle = [System.Net.WebUtility]::HtmlDecode([regex]::Match($distHtml, '<title>(.*?)</title>').Groups[1].Value.Replace([char]0x2019, [char]0x0027))
+        $routeTitle = [System.Net.WebUtility]::HtmlDecode([regex]::Match($routeHtml, '<title>(.*?)</title>').Groups[1].Value.Replace([char]0x2019, [char]0x0027))
+        $sha = [System.Security.Cryptography.SHA256]::Create()
+        $routeHash = ([System.BitConverter]::ToString($sha.ComputeHash($routeBuf))).Replace('-', '').ToLowerInvariant()
+        $problems = @()
+        if ($status -ne 200) { $problems += "status=$status" }
+        if ($distTitle -and $routeTitle -ne $distTitle) { $problems += "title-mismatch(route='$routeTitle' dist='$distTitle')" }
+        if ($fallbackHash -and $routeHash -eq $fallbackHash) { $problems += 'identical-to-nonexistent-fallback' }
+        if ($problems.Count -gt 0) {
+          $routeFailures++
+          $routeResults += "$url=FAIL($($problems -join ','))"
+          Write-Log ("HTTP {0} FAIL  {1}  {2}" -f $status, $url, ($problems -join ', '))
+        } else {
+          $routeResults += "$url=OK"
+          Write-Log ("HTTP {0} OK(title match)  {1}" -f $status, $url)
+        }
       } catch {
+        $routeFailures++
         $routeResults += "$url=ERROR"
         Write-Log ("HTTP ERROR  {0}  {1}" -f $url, $_.Exception.Message)
       }
     }
     $CardRoutesState = ($routeResults -join '; ')
+    if ($routeFailures -gt 0) {
+      $CardRoutesState = "ROUTE_VERIFY_FAILED ($routeFailures failures)"
+      if ($Mode -eq 'publish') {
+        throw "route verification failed for $routeFailures route(s) — do NOT treat this release as live"
+      }
+      Write-Log "route verification failed for $routeFailures route(s) — verify mode records failure only"
+    }
   } catch {
+    if ($CardRoutesState -like 'ROUTE_VERIFY_FAILED*') { throw }
     Write-Log "live checks skipped: $($_.Exception.Message)"
   }
 
   if ($Mode -eq 'publish') {
-    if ($CardCssState -eq 'MATCH' -and $CardContentState -eq 'MATCH' -and $CardAlignmentState -eq 'MATCH' -and $ReleaseRemoteHead -eq $ReleaseCommit) {
+    if ($CardCssState -eq 'MATCH' -and $CardContentState -eq 'MATCH' -and $CardAlignmentState -eq 'MATCH' -and $CardRoutesState -notlike 'ROUTE_VERIFY_FAILED*' -and $ReleaseRemoteHead -eq $ReleaseCommit) {
       $ReleaseStatus = 'PUBLISHED_LIVE_VERIFIED'
     } else {
       $ReleaseStatus = 'PUSHED_LIVE_UNVERIFIED'

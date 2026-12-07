@@ -12,8 +12,11 @@
  * Section headings and the :::zh / :::en fenced pairs are mechanical; any
  * deviation fails the build rather than silently dropping content.
  *
- * Runs in predev/prebuild via `npm run parse` (see package.json) and directly
- * in deploy-to-cf.ps1 as gate [1b/8].
+ * Runs locally via `npm run parse:fables` and directly in deploy-to-cf.ps1 as
+ * gate [1b/8] (which always sets COGNITION_VAULT_DIR). In CI/Cloudflare builds
+ * (`CI=1` or `CF_PAGES=1`) with no vault, this script is a no-op: the site
+ * builds from the committed src/data/generated/fables.ts, whose last local
+ * regeneration is the release source of truth for the cloud.
  * ---------------------------------------------------------------------------
  */
 import fs from 'node:fs';
@@ -40,12 +43,21 @@ function fail(msg) {
 }
 
 if (!VAULT) {
-  fail('COGNITION_VAULT_DIR is not set.\n' +
-       '  Example: COGNITION_VAULT_DIR="/path/to/vault/pinghe/Cognition" \\\n' +
-       '             node scripts/parse-fables.mjs');
+  // Cloudflare / CI has no Obsidian vault; build from the committed generated
+  // file instead. Local runs stay fail-closed (deploy-to-cf.ps1 always sets
+  // COGNITION_VAULT_DIR), and the emitted count check still fails if the
+  // committed data is stale relative to an approved vault submission.
+  if (process.env.CI === '1' || process.env.CF_PAGES === '1') {
+    if (!fs.existsSync(OUT)) fail('COGNITION_VAULT_DIR is not set and no committed generated/fables.ts exists');
+    console.log('[parse-fables] CI mode: COGNITION_VAULT_DIR unset; using committed generated/fables.ts');
+  } else {
+    fail('COGNITION_VAULT_DIR is not set.\n' +
+         '  Example: COGNITION_VAULT_DIR="/path/to/vault/pinghe/Cognition" \\\n' +
+         '             node scripts/parse-fables.mjs');
+  }
 }
-const FABLES_DIR = path.join(VAULT, '寓言');
-if (!fs.existsSync(FABLES_DIR)) fail(`fables directory not found: ${FABLES_DIR}`);
+const FABLES_DIR = VAULT ? path.join(VAULT, '寓言') : null;
+if (VAULT && !fs.existsSync(FABLES_DIR)) fail(`fables directory not found: ${FABLES_DIR}`);
 
 const read = (p) => fs.readFileSync(p, 'utf8').replace(/^﻿/, '').replace(/\r\n/g, '\n');
 
@@ -127,96 +139,100 @@ function splitSections(body) {
 
 /* -------------------------------------------------------------------------- */
 
-const files = fs.readdirSync(FABLES_DIR)
-  .filter((f) => /^\d{3}-[a-z0-9-]+\.md$/.test(f) && f !== 'TEMPLATE.md')
-  .sort();
+if (VAULT) {
+  const files = fs.readdirSync(FABLES_DIR)
+    .filter((f) => /^\d{3}-[a-z0-9-]+\.md$/.test(f) && f !== 'TEMPLATE.md')
+    .sort();
 
-const fables = [];
-const seenSlugs = new Set();
-const seenNums = new Set();
+  const fables = [];
+  const seenSlugs = new Set();
+  const seenNums = new Set();
 
-for (const name of files) {
-  const p = path.join(FABLES_DIR, name);
-  const { data, body } = parseFrontmatter(read(p));
+  for (const name of files) {
+    const p = path.join(FABLES_DIR, name);
+    const { data, body } = parseFrontmatter(read(p));
 
-  if (data.status !== 'approved') {
-    console.log(`[parse-fables] skip (status=${data.status}): ${name}`);
-    continue;
+    if (data.status !== 'approved') {
+      console.log(`[parse-fables] skip (status=${data.status}): ${name}`);
+      continue;
+    }
+
+    const where = `fable ${name}`;
+    for (const key of REQUIRED_FRONTMATTER) {
+      if (!data[key]) fail(`${where}: frontmatter.${key} is empty`);
+    }
+    if (!/^\d{3}-[a-z0-9-]+\.md$/.test(name)) fail(`${where}: bad filename`);
+    const fileSlug = name.replace(/^\d{3}-/, '').replace(/\.md$/, '');
+    if (fileSlug !== data.slug) fail(`${where}: filename slug "${fileSlug}" != frontmatter slug "${data.slug}"`);
+    if (seenSlugs.has(data.slug)) fail(`${where}: duplicate slug ${data.slug}`);
+    if (seenNums.has(data.num)) fail(`${where}: duplicate num ${data.num}`);
+    seenSlugs.add(data.slug);
+    seenNums.add(data.num);
+
+    const sections = splitSections(body);
+    for (const s of ['故事', '顿悟', '批注', '意象对照', '深读', '站内回链']) {
+      if (!sections[s]) fail(`${where}: missing section ## ${s}`);
+    }
+
+    const paragraphs = parsePairs(sections['故事'].join('\n'), `${where} 故事`);
+    const epiphany = parsePairs(sections['顿悟'].join('\n'), `${where} 顿悟`);
+    if (epiphany.length !== 1) fail(`${where} 顿悟: exactly one :::zh/:::en pair required, got ${epiphany.length}`);
+    const notes = parsePairs(sections['批注'].join('\n'), `${where} 批注`);
+    const deepDive = parsePairs(sections['深读'].join('\n'), `${where} 深读`);
+    const mappings = parseMappings(sections['意象对照'], `${where} 意象对照`);
+    const readingLinks = parseLinks(sections['站内回链'], `${where} 站内回链`);
+
+    fables.push({
+      slug: data.slug,
+      num: Number(data.num),
+      date: data.date,
+      title: data.title,
+      titleEn: data.titleEn,
+      kicker: data.kicker,
+      kickerEn: data.kickerEn,
+      subtitle: data.subtitle,
+      subtitleEn: data.subtitleEn,
+      seal: data.seal,
+      sealEn: data.sealEn,
+      verticalTitle: data.verticalTitle,
+      verticalTitleEn: data.verticalTitleEn,
+      obiZh: data.obiZh,
+      obiEn: data.obiEn,
+      theme: data.theme,
+      themeEn: data.themeEn,
+      field: data.field,
+      fieldEn: data.fieldEn,
+      questionZh: data.questionZh,
+      questionEn: data.questionEn,
+      paragraphs,
+      epiphany: epiphany[0],
+      notes,
+      mappings,
+      deepDive,
+      axiomKeys: [],
+      readingLinks,
+    });
+    console.log(`[parse-fables] loaded: ${data.slug} (num=${data.num}, date=${data.date})`);
   }
 
-  const where = `fable ${name}`;
-  for (const key of REQUIRED_FRONTMATTER) {
-    if (!data[key]) fail(`${where}: frontmatter.${key} is empty`);
-  }
-  if (!/^\d{3}-[a-z0-9-]+\.md$/.test(name)) fail(`${where}: bad filename`);
-  const fileSlug = name.replace(/^\d{3}-/, '').replace(/\.md$/, '');
-  if (fileSlug !== data.slug) fail(`${where}: filename slug "${fileSlug}" != frontmatter slug "${data.slug}"`);
-  if (seenSlugs.has(data.slug)) fail(`${where}: duplicate slug ${data.slug}`);
-  if (seenNums.has(data.num)) fail(`${where}: duplicate num ${data.num}`);
-  seenSlugs.add(data.slug);
-  seenNums.add(data.num);
+  fables.sort((a, b) => a.num - b.num);
+  if (fables.length === 0) fail('no approved fables — nothing to publish');
 
-  const sections = splitSections(body);
-  for (const s of ['故事', '顿悟', '批注', '意象对照', '深读', '站内回链']) {
-    if (!sections[s]) fail(`${where}: missing section ## ${s}`);
-  }
+  const banner =
+    `/**\n` +
+    ` * GENERATED FILE — do not edit by hand.\n` +
+    ` * Source: \${COGNITION_VAULT_DIR}/寓言/*.md (status: approved only).\n` +
+    ` * Rebuild: npm run parse:fables (or deploy-to-cf.ps1 gate [1b/8]).\n` +
+    ` * Generated: ${new Date().toISOString()}\n` +
+    ` */\n\n`;
 
-  const paragraphs = parsePairs(sections['故事'].join('\n'), `${where} 故事`);
-  const epiphany = parsePairs(sections['顿悟'].join('\n'), `${where} 顿悟`);
-  if (epiphany.length !== 1) fail(`${where} 顿悟: exactly one :::zh/:::en pair required, got ${epiphany.length}`);
-  const notes = parsePairs(sections['批注'].join('\n'), `${where} 批注`);
-  const deepDive = parsePairs(sections['深读'].join('\n'), `${where} 深读`);
-  const mappings = parseMappings(sections['意象对照'], `${where} 意象对照`);
-  const readingLinks = parseLinks(sections['站内回链'], `${where} 站内回链`);
+  const body =
+    `import type { Fable } from '../fables';\n\n` +
+    `export const fables: Fable[] = ${JSON.stringify(fables, null, 2)};\n`;
 
-  fables.push({
-    slug: data.slug,
-    num: Number(data.num),
-    date: data.date,
-    title: data.title,
-    titleEn: data.titleEn,
-    kicker: data.kicker,
-    kickerEn: data.kickerEn,
-    subtitle: data.subtitle,
-    subtitleEn: data.subtitleEn,
-    seal: data.seal,
-    sealEn: data.sealEn,
-    verticalTitle: data.verticalTitle,
-    verticalTitleEn: data.verticalTitleEn,
-    obiZh: data.obiZh,
-    obiEn: data.obiEn,
-    theme: data.theme,
-    themeEn: data.themeEn,
-    field: data.field,
-    fieldEn: data.fieldEn,
-    questionZh: data.questionZh,
-    questionEn: data.questionEn,
-    paragraphs,
-    epiphany: epiphany[0],
-    notes,
-    mappings,
-    deepDive,
-    axiomKeys: [],
-    readingLinks,
-  });
-  console.log(`[parse-fables] loaded: ${data.slug} (num=${data.num}, date=${data.date})`);
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, banner + body, 'utf8');
+  console.log(`[parse-fables] wrote ${OUT} (${fables.length} fable${fables.length === 1 ? '' : 's'})`);
+} else {
+  console.log('[parse-fables] CI mode: no vault; keeping committed generated/fables.ts unchanged');
 }
-
-fables.sort((a, b) => a.num - b.num);
-if (fables.length === 0) fail('no approved fables — nothing to publish');
-
-const banner =
-  `/**\n` +
-  ` * GENERATED FILE — do not edit by hand.\n` +
-  ` * Source: \${COGNITION_VAULT_DIR}/寓言/*.md (status: approved only).\n` +
-  ` * Rebuild: npm run parse (or deploy-to-cf.ps1 gate [1b/8]).\n` +
-  ` * Generated: ${new Date().toISOString()}\n` +
-  ` */\n\n`;
-
-const body =
-  `import type { Fable } from '../fables';\n\n` +
-  `export const fables: Fable[] = ${JSON.stringify(fables, null, 2)};\n`;
-
-fs.mkdirSync(path.dirname(OUT), { recursive: true });
-fs.writeFileSync(OUT, banner + body, 'utf8');
-console.log(`[parse-fables] wrote ${OUT} (${fables.length} fable${fables.length === 1 ? '' : 's'})`);
