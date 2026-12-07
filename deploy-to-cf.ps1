@@ -422,7 +422,9 @@ try {
         $problems = @()
         if ($status -ne 200) { $problems += "status=$status" }
         if ($distTitle -and $routeTitle -ne $distTitle) { $problems += "title-mismatch(route='$routeTitle' dist='$distTitle')" }
-        if ($fallbackHash -and $routeHash -eq $fallbackHash) { $problems += 'identical-to-nonexistent-fallback' }
+        # The site root and Cloudflare's fallback intentionally share one HTML
+        # document, so only non-root routes are checked against the probe hash.
+        if ($p -ne '' -and $fallbackHash -and $routeHash -eq $fallbackHash) { $problems += 'identical-to-nonexistent-fallback' }
         if ($problems.Count -gt 0) {
           $routeFailures++
           $routeResults += "$url=FAIL($($problems -join ','))"
