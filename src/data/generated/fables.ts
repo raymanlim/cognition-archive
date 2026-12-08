@@ -2,7 +2,7 @@
  * GENERATED FILE — do not edit by hand.
  * Source: ${COGNITION_VAULT_DIR}/寓言/*.md (status: approved only).
  * Rebuild: npm run parse:fables (or deploy-to-cf.ps1 gate [1b/8]).
- * Generated: 2026-12-07T13:39:55.301Z
+ * Generated: 2026-12-08T08:06:13.641Z
  */
 
 import type { Fable } from '../fables';
@@ -473,6 +473,160 @@ export const fables: Fable[] = [
         "href": "/value-investing/",
         "zh": "回到叁 · 价值投资：能力圈与独立判断",
         "en": "Return to III · Value investing: circle of competence and independent judgment"
+      },
+      {
+        "href": "/reflections/",
+        "zh": "对照伍 · 省思录：理解即压缩，学习即遗忘",
+        "en": "Compare V · Reflections: understanding is compression, learning is forgetting"
+      }
+    ]
+  },
+  {
+    "slug": "the-seed-and-the-map",
+    "num": 4,
+    "date": "2026-12-08",
+    "title": "种子与地图",
+    "titleEn": "The Seed and the Map",
+    "kicker": "案头随笔 · 寓言一则",
+    "kickerEn": "DESK NOTES · A FABLE",
+    "subtitle": "—— 一则关于「向往、亲眼看见与内在动力」的故事",
+    "subtitleEn": "— A story about wonder, seeing for oneself, and inner drive",
+    "seal": "生",
+    "sealEn": "GROW",
+    "verticalTitle": "種子與地圖",
+    "verticalTitleEn": "THE SEED AND THE MAP",
+    "obiZh": "种子不会因为被催促而发芽，它只会因为看见春天而想活。",
+    "obiEn": "A seed does not sprout because it is hurried; it sprouts because it has glimpsed spring.",
+    "theme": "内驱 vs 外压 · 亲见 vs 灌输 · 教育中的路径依赖",
+    "themeEn": "Inner drive vs outer pressure · Seeing for oneself vs instruction · Path dependence in education",
+    "field": "AI 部署 · AI Agent · 哲学思考",
+    "fieldEn": "AI deployment · AI agents · Philosophical thinking",
+    "questionZh": "我是在替孩子修一条路，还是在替他保留一个自己想去的地方？",
+    "questionEn": "Am I building a road for the child, or preserving a place they want to reach on their own?",
+    "paragraphs": [
+      {
+        "zh": "南坡有一间村学，先生姓陶。别的先生开学先讲规矩，他开学先带孩子们上山。山不高，走到半腰有一处断崖，崖边生着一株野兰，叶子细长，花开时像一只停在空中的白蝶。陶先生每次都停在那里，什么也不讲，只把孩子们一个个叫到崖边，让他们自己看。",
+        "en": "On the southern slope stood a village school. The schoolmaster's surname was Tao. Other masters began the term with rules; Tao began by taking the children up the mountain. The mountain was not tall. Halfway up there was a break in the cliff, and by its edge grew a wild orchid — slim leaves, and when it flowered, a white butterfly suspended in the air. Master Tao always stopped there. He said nothing. He called the children to the edge one by one and let them look for themselves."
+      },
+      {
+        "zh": "有个孩子叫阿禾，功课平平，先生问什么，他都低头。那天他走到崖边，看见那只白蝶停在兰叶上，风一吹，蝶和叶子一起晃。他站了很久，忽然问：先生，它靠什么站着？陶先生说：我也想知道。阿禾又问：它怕不怕摔下去？陶先生说：我不知道，你回去查查。",
+        "en": "There was a child named Ahe, whose schoolwork was only passable. When the master asked him questions, he always looked down. That day he came to the cliff edge and saw the white butterfly resting on the orchid leaf; when the wind blew, butterfly and leaf swayed together. He stood a long time, then asked: Master, what holds it up? Tao said: I should like to know too. Ahe asked again: Is it afraid of falling? Tao said: I do not know. Go back and find out."
+      },
+      {
+        "zh": "头两天，他什么也没查出来。书上只写兰花的科属，不写它怎样在风里站住；问大人，大人说风吹不倒它，因为它根深，说完就去忙别的。第三天傍晚，他索性躺在崖边，脸贴着石头往上看，看见兰叶的背面有一条细筋，风来时先弯下去，再慢慢把蝶送回原处。他忽然明白，答案不是别人嘴里的一句话，是自己蹲久了才看得见的一件事。",
+        "en": "For two days he found nothing. The books gave the orchid's family and genus, not the way it stood in the wind; when he asked adults, they said the wind could not topple it because its roots were deep, then went about their business. On the third evening he lay at the cliff edge, cheek against the stone, and looked up. He saw a thin rib on the underside of the leaf: when the wind came, the leaf bent first, then slowly carried the butterfly back to where it had been. He understood then that an answer was not a sentence in someone else's mouth, but something you could see only after you had crouched long enough."
+      },
+      {
+        "zh": "阿禾回去翻了三天书，问了采药的老人，又在崖边蹲了五个黄昏。第六天，他画了一张图：风从谷底上来，兰叶会把蝶托住；根扎在石缝里，石缝里的土比看上去厚。他把图给陶先生看。陶先生只在图角写了一行字：你开始问自己的问题了。",
+        "en": "Ahe searched books for three days, asked an old herb-gatherer, and crouched by the cliff for five evenings. On the sixth day he drew a picture: wind rose from the valley, and the orchid leaf would bear the butterfly up; the roots gripped a crack in the stone, and the soil in the crack was deeper than it looked. He showed the picture to Master Tao. Tao wrote one line in the corner: You have begun to ask your own question."
+      },
+      {
+        "zh": "隔壁村学的先生听说了，带着自己的学生也来。他站在崖边说：这是兰科植物，根须发达，抗风能力强；身躯轻盈，故能借风。你们记住，考试要考。孩子们低头抄写，抄完散去。阿禾站在旁边，发现自己的问题被答完了，心里那股想去看的劲儿，倒像被谁轻轻按熄了一点。",
+        "en": "The master of the next village heard of it and brought his own pupils. Standing at the cliff, he said: This is an orchid; its roots are strong, so it resists the wind; its body is light, so it borrows the wind's support. Remember this — it will be on the exam. The children copied it down and scattered. Ahe stood nearby. His question had been answered for him, and the wish to go and see — he felt it dimmed a little, as if someone had pressed it out."
+      },
+      {
+        "zh": "多年以后，两村的孩子都长大了。隔壁村的孩子会背很多答案，包括那株兰花的答案，却没有人再上那条山路。阿禾成了修桥的匠人。有人问他为什么选这一行，他说：小时候在崖边问过一句话，那句话没有当场得到答案，我就自己去走，走久了，路就在脚下长出来了。",
+        "en": "Many years later, the children of both villages grew up. The children from the next village could recite many answers, including the answer about the orchid, but none of them walked that mountain path again. Ahe became a bridge builder. Why had he chosen the trade? Because as a child he had asked a question at the cliff edge, and it was not answered for him on the spot. So he went to look for himself; and as he walked, the road grew under his feet."
+      }
+    ],
+    "epiphany": {
+      "zh": "种子不会因为被催促而发芽，它只会因为看见春天而想活。",
+      "en": "A seed does not sprout because it is hurried; it sprouts because it has glimpsed spring."
+    },
+    "notes": [
+      {
+        "zh": "这则故事讲的是**内在动力（intrinsic motivation）与外在动力（extrinsic motivation）的差别**。陶先生做的事可以拆成一条链：先让孩子**看见**（崖边的兰与蝶），看见产生**向往**，向往触动内心，内心生出**自己的问题**，问题推动主动探索，探索才变成真正属于自己的学习。隔壁先生做的是另一条链：先给答案，再要求记住，记住换取分数，分数换取代价——每一步都正确，唯独少了「孩子自己想去」这一环。",
+        "en": "The story is about **intrinsic and extrinsic motivation**. Master Tao's sequence can be set out step by step: let the child **see** the orchid and the butterfly at the cliff; seeing produces wonder; wonder touches the heart; the heart gives birth to a **question of one's own**; the question drives active exploration; and only then does exploration become learning that belongs to the child. The other master's sequence runs: give the answer, require memorisation, memorisation earns marks, marks earn rewards. Every step is correct — except the one in which the child wants to go for themselves."
+      },
+      {
+        "zh": "这条差别在 AI 时代更加要紧。AI 让「给答案」变得几乎免费：孩子问什么，机器都能立刻吐出一段通顺的回答。问题是，答案越便宜，**向往**越稀缺——机器可以替孩子回答问题，却不能替孩子产生那个让他愿意走五个黄昏的问题。教育里真正的稀缺资源，从「答案供给」转向了「问题发生」。",
+        "en": "The distinction matters more in the AI era. AI has made giving answers almost free: ask, and the machine instantly returns a fluent reply. But the cheaper answers become, the scarcer **wonder** becomes — a machine can answer a child's question, yet it cannot produce in the child the question that would make them walk five evenings to the cliff. The scarce resource in education has shifted from the supply of answers to the birth of questions."
+      },
+      {
+        "zh": "还有一个**替代性陷阱**：大人提供的答案越完整，孩子自己要走的路就越短；路太短，能力就长不出来。这和「过度拟合」是镜像——在《答案机器》里，孩子把投币当思考；在这里，大人把讲清当教育。两者都把认知外包，只是外包的对象不同。好的教育不是把路铺平，而是保留一段必须自己走的路。",
+        "en": "There is also a **substitution trap**: the more complete the adult's answer, the shorter the child's own path; and a path too short grows no strength. This is the mirror of overfitting. In *The Answer Machine*, the child mistook dropping a coin for thinking; here, the adult mistakes explaining clearly for educating. Both outsource cognition, only to different parties. Good education does not flatten the path — it leaves a stretch that the child must walk alone."
+      }
+    ],
+    "mappings": [
+      {
+        "imageZh": "陶先生带孩子们上山，先不讲规矩",
+        "imageEn": "Master Tao taking the children up the mountain before teaching rules",
+        "conceptZh": "创造向往：先让世界好看，再谈学习",
+        "conceptEn": "Create wonder: let the world become beautiful before speaking of study"
+      },
+      {
+        "imageZh": "崖边的野兰与白蝶",
+        "imageEn": "The wild orchid and white butterfly at the cliff",
+        "conceptZh": "触手可及的真实现象，而非课本里的例子",
+        "conceptEn": "A real phenomenon within reach, not an example in a textbook"
+      },
+      {
+        "imageZh": "陶先生什么也不讲，只让孩子自己看",
+        "imageEn": "Tao saying nothing, letting each child see for themselves",
+        "conceptZh": "亲眼看见：直接经验先于概念",
+        "conceptEn": "Seeing for oneself: direct experience before concept"
+      },
+      {
+        "imageZh": "阿禾问「它靠什么站着」",
+        "imageEn": "Ahe asking what holds the butterfly up",
+        "conceptZh": "问题从内心发生：内在动力的起点",
+        "conceptEn": "The question born from within: where intrinsic drive begins"
+      },
+      {
+        "imageZh": "五个黄昏的蹲守与一张图",
+        "imageEn": "Five evenings of watching, and one drawing",
+        "conceptZh": "主动探索 → 自主学习 → 克服困难",
+        "conceptEn": "Active inquiry → self-directed learning → working through difficulty"
+      },
+      {
+        "imageZh": "隔壁先生当场给出标准答案",
+        "imageEn": "The next master giving the standard answer on the spot",
+        "conceptZh": "灌输道理：用外部答案关闭内部问题",
+        "conceptEn": "Instruction: an outside answer closes an inside question"
+      },
+      {
+        "imageZh": "想去看的劲儿被轻轻按熄",
+        "imageEn": "The wish to see dimmed",
+        "conceptZh": "外在动力挤出内在动力；过度理由效应",
+        "conceptEn": "Extrinsic reward crowding out intrinsic interest: the overjustification effect"
+      },
+      {
+        "imageZh": "修桥的匠人：走久了，路就在脚下长出来",
+        "imageEn": "The bridge builder: the road grew under his feet",
+        "conceptZh": "持续成长：内驱把困难变成路",
+        "conceptEn": "Lasting growth: inner drive turns difficulty into a path"
+      }
+    ],
+    "deepDive": [
+      {
+        "zh": "**教育孩子的底层逻辑，不是把道理装进孩子，而是把孩子带到一个他愿意自己走的地方。**「创造向往 → 带他亲眼看见 → 触动内心 → 内在动力 → 主动探索 → 自主学习 → 克服困难 → 持续成长」，这条链里每一环都不能用下一环替代：看不见就想不到，没触动就不愿走，不自己问就不会真正学。外压能造出服从，却造不出向往；监督能造出完成，却造不出成长。",
+        "en": "**The base logic of education is not to put principles into a child, but to bring the child to a place they want to walk toward.** In the chain — create wonder, let them see for themselves, touch the heart, awaken inner drive, active exploration, self-directed learning, work through difficulty, keep growing — no link can be replaced by the next. Without seeing, there is no wanting; without being touched, there is no willingness to go; without one's own question, there is no real learning. Pressure can produce obedience, but not wonder; supervision can produce completion, but not growth."
+      },
+      {
+        "zh": "反面那条链也值得记牢：**灌输道理 → 强加目标 → 制造焦虑 → 施加压力 → 被动服从 → 依赖监督 → 丧失兴趣 → 逃避成长。** 它每一步都看似高效，因为它把孩子当成了一条要填满的容器、一段要优化的流程。今天的孩子将来要与 AI 一起工作，最不能被优化掉的，恰恰是「向往」和「自己想问」——这是人还愿意往前走的理由。",
+        "en": "The opposite chain is worth remembering too: **instil principles → impose goals → manufacture anxiety → apply pressure → passive compliance → dependence on supervision → loss of interest → avoidance of growth.** Each step looks efficient, because it treats the child as a vessel to fill or a process to optimise. Children today will work alongside AI; what must never be optimised away is precisely wonder and the wish to ask — the reasons a person still wants to move forward."
+      },
+      {
+        "zh": "可以拿来问自己的一句话：我是在替孩子修一条路，还是在替他保留一个自己想去的地方？前者靠大人的力气，后者靠孩子的眼睛；前者修好了就会过时，后者看见了就不会丢。",
+        "en": "A question to ask oneself: Am I building a road for the child, or preserving a place they want to reach on their own? The first relies on the adult's strength; the second on the child's eyes. The first goes out of date once built; the second, once seen, is not lost."
+      }
+    ],
+    "axiomKeys": [],
+    "readingLinks": [
+      {
+        "href": "/cognition/",
+        "zh": "回到贰 · 思想认知：结构与关系的尺度",
+        "en": "Return to II · Cognition: scale of structure and relation"
+      },
+      {
+        "href": "/value-investing/",
+        "zh": "回到叁 · 价值投资：能力圈与独立判断",
+        "en": "Return to III · Value investing: circle of competence and independent judgment"
+      },
+      {
+        "href": "/atlas/",
+        "zh": "回到肆 · 交叉图谱：清醒 vs 自动化",
+        "en": "Return to IV · Cross Atlas: agency vs automation"
       },
       {
         "href": "/reflections/",

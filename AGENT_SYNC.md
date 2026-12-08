@@ -14,20 +14,20 @@
 8. 纯 Review Log 签收 commit 是终态：一方对某个已推送工具/内容 commit 的 `ACCEPTED_BY` / `REJECTED` 记录完成后，另一方只在本文件 Review Log 追加对该签收 commit 的命令侧复核结论，不再为「确认收到确认」另起一轮相互签收。下一次实质代码、数据、文案、发布工具、上传内容或规约语义变更仍按 Rule 6 新建 `CURRENT ENTRY`。
 
 <!-- CURRENT ENTRY BEGIN -->
-entry_id: 2026-12-07-fable-issue-003-the-answer-machine
-base_head: f74201814b2ef297cd85699725738ebac01b54a7
+entry_id: 2026-12-08-fable-issue-004-the-seed-and-the-map
+base_head: 8c3eb7413ecfb2d977c2700e4bdd9524488c7de3
 publisher: claude
 reviewer: codex
 change_type: fable-content
 files:
   - AGENT_SYNC.md
   - src/data/generated/fables.ts
-summary: Publish Division VI issue 003 "The Answer Machine" (right answers vs real questions, memory vs judgment, path dependence in education; AI-era education in China). Written by Claude in the Obsidian vault as 003-the-answer-machine.md; Rayman reviewed the draft and approved publication with "很好的文章，可以让CODEX发布了", then asked Claude to publish as a backup option. Regenerated src/data/generated/fables.ts now contains three fables (1, 2, 3).
-expected_visible_change: new /fables/the-answer-machine/ page, homepage and /fables/ archive gain the issue-003 entry; existing pages unchanged
+summary: Publish Division VI issue 004 "The Seed and the Map" (inner drive vs outer pressure, seeing for oneself vs instruction, wonder in the AI era). Written by Claude in the Obsidian vault as 004-the-seed-and-the-map.md; Rayman approved publication with "发布" after reviewing the full draft. Regenerated src/data/generated/fables.ts now contains four fables (1, 2, 3, 4).
+expected_visible_change: new /fables/the-seed-and-the-map/ page, homepage and /fables/ archive gain the issue-004 entry; existing pages unchanged
 pre_review: pre_reviewed_by_codex
 content_marker: 我做这个网站，不是因为你不懂思想
 review_status: pre_reviewed_by_codex
-note: Rayman approved issue 003 on 2026-12-07 after reading the draft in the vault. Claude publishes as backup because Codex was not started for this run; content was not altered by the publisher. Codex pre-review of the generated diff remains pending and is disclosed rather than forged; Review Log acceptance by codex remains pending after publication.
+note: Rayman approved issue 004 on 2026-12-08 after reading the full draft on mobile. Claude publishes as the backup option; Codex pre-review of the generated diff remains pending and is disclosed rather than forged. Review Log acceptance by codex remains pending after publication.
 <!-- CURRENT ENTRY END -->
 
 ## Commands / 命令
